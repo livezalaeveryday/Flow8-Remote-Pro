@@ -7,7 +7,7 @@
 
 A standalone **Windows Desktop Mixing Console (`.exe`)** and **Multi-Screen Wi-Fi/LAN Remote Hub** for the **Behringer FLOW 8** digital mixer (Firmware `v11748` / `v11749`).
 
-Built on a native Windows Multimedia (`winmm.dll`) USB MIDI engine and a real-time Server-Sent Events (SSE) synchronization hub, **FLOW 8 Pro Studio Remote** delivers zero-latency hardware control on Windows PCs while allowing simultaneous wireless control from iPads, Android tablets, and smartphones over local Wi-Fi.
+Built on a native Windows Multimedia (`winmm.dll`) USB MIDI + SysEx engine, a native Windows WinRT Bluetooth LE (GATT) bridge, and a real-time Server-Sent Events (SSE) synchronization hub, **FLOW 8 Pro Studio Remote** delivers zero-latency bidirectional hardware control on Windows PCs while allowing simultaneous wireless control from iPads, Android tablets, and smartphones over local Wi-Fi.
 
 ---
 
@@ -15,17 +15,17 @@ Built on a native Windows Multimedia (`winmm.dll`) USB MIDI engine and a real-ti
 
 👉 **[Download `FLOW8_Remote_Pro.exe` from GitHub Releases](https://github.com/livezalaeveryday/Flow8-Remote-Pro/releases/latest)**
 
-* **Single-File Portable Executable (`~8.8 MB`)** — No Python installation or external MIDI drivers required.
-* **Plug & Play USB MIDI** — Automatically detects and connects to `FLOW 8 MIDI OUT` and `FLOW 8 MIDI IN` directly through the Windows OS kernel.
+* **Single-File Portable Executable** — No Python installation or external MIDI drivers required.
+* **Plug & Play USB MIDI + Bluetooth LE** — Automatically detects `FLOW 8 MIDI OUT` / `FLOW 8 MIDI IN` via Windows `winmm.dll` and pairs with `FLOW 8 LE` via native Windows WinRT BLE GATT for real-time physical fader synchronization.
 
 ---
 
 ## 🌟 Key Features
 
-### 1. Native Windows USB MIDI Engine (`winmm.dll`)
+### 1. Native Windows USB MIDI + Bluetooth LE Real-Time Sync (`winmm.dll` + WinRT BLE)
 * **Direct Hardware Binding**: Connects directly to the FLOW 8 USB MIDI interface at the Windows OS level—no browser Web MIDI permission prompts required.
-* **Auto-Reconnect Watchdog**: Automatically detects and reconnects within 3 seconds if the USB cable is unplugged or the mixer is power-cycled.
-* **Bidirectional Sync (`MIDI IN` & `MIDI OUT`)**: Moving physical faders on the FLOW 8 updates all connected screens in real time; moving controls on any screen immediately drives the hardware DSP.
+* **Real-Time Physical Fader Sync (BLE `0x4B` + USB MIDI SysEx)**: Uses Windows WinRT Bluetooth LE (`FLOW 8 LE`) to authenticate (`0x39`) and continuously poll hardware snapshots (`0x4B` at ~5.5 Hz), decoding the 3,068-byte USB MIDI SysEx RAM dump (`MIM_LONGDATA` / `MIDIHDR`) so moving physical faders, mutes, solos, or pans on the FLOW 8 updates all connected screens in real time.
+* **Auto-Reconnect Watchdog**: Automatically detects and reconnects USB MIDI (within 3 seconds) and remembers the BLE pairing ID (`FLOW8REMOTEPRO01`) in mixer NVRAM so future sessions reconnect automatically without pressing `PAIR APP` again.
 
 ### 2. Full Hardware Bus & DSP Control (Firmware v11748 Verified)
 * **7 Input Channels (`CH 1–7`)**:
@@ -76,8 +76,8 @@ python server.py
 Flow8-Remote-Pro/
 ├── FLOW8_Remote_Pro.exe          # Standalone Windows Desktop Application (Single-File EXE)
 ├── flow8_desktop.py              # Windows Desktop App Window & Server Lifecycle Launcher
-├── server.py                     # Native WinMM USB MIDI Engine + Real-Time SSE HTTP Server
-├── index.html                    # Studio Mixing Console UI (4-Band PEQ, 9-Band GEQ, Dual FX Rack)
+├── server.py                     # Native WinMM USB MIDI/SysEx + WinRT BLE GATT Engine + SSE Server
+├── index.html                    # Studio Mixing Console UI (BLE Sync, 4-Band PEQ, 9-Band GEQ, Dual FX)
 ├── start_remote.bat              # One-Click Windows Batch Launcher
 ├── flow8.ico                     # Application Icon
 ├── default_library.json          # Reference FLOW 8 Library Structure for New_8.json Export

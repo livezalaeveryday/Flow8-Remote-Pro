@@ -64,38 +64,45 @@ def main():
         except Exception as e:
             print(f"Notice: Could not bind port {PORT} ({e}), connecting to existing instance...")
 
+    # Wait briefly to see if an existing browser window already reconnected to SSE
+    if httpd is not None:
+        time.sleep(1.2)
+
+    has_active_window = len(getattr(server, "sse_subscribers", [])) > 0
+
     browser_exe = find_app_browser_exe()
-    if browser_exe:
-        profile_dir = os.path.join(
-            os.environ.get("LOCALAPPDATA", os.path.expanduser("~")),
-            "Flow8RemotePro",
-            "AppWindowProfile",
-        )
-        os.makedirs(profile_dir, exist_ok=True)
-        args = [
-            browser_exe,
-            f"--app={APP_URL}",
-            f"--user-data-dir={profile_dir}",
-            "--window-size=1440,860",
-            "--no-first-run",
-            "--no-default-browser-check",
-            "--disable-features=Translate",
-        ]
+    if not has_active_window or httpd is None:
+        if browser_exe:
+            profile_dir = os.path.join(
+                os.environ.get("LOCALAPPDATA", os.path.expanduser("~")),
+                "Flow8RemotePro",
+                "AppWindowProfile",
+            )
+            os.makedirs(profile_dir, exist_ok=True)
+            args = [
+                browser_exe,
+                f"--app={APP_URL}",
+                f"--user-data-dir={profile_dir}",
+                "--window-size=1440,860",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-features=Translate",
+            ]
+            try:
+                subprocess.Popen(args)
+            except Exception:
+                webbrowser.open(APP_URL)
+        else:
+            webbrowser.open(APP_URL)
+
+    # If this instance owns the HTTP/MIDI/BLE server, keep it alive continuously
+    # so Edge/Chrome multi-process handoff never shuts down the backend server!
+    if httpd is not None:
         try:
-            proc = subprocess.Popen(args)
-            proc.wait()
+            while True:
+                time.sleep(1.0)
         except KeyboardInterrupt:
             pass
-    else:
-        webbrowser.open(APP_URL)
-        if httpd is not None:
-            try:
-                while True:
-                    time.sleep(1.0)
-            except KeyboardInterrupt:
-                pass
-
-    if httpd is not None:
         try:
             httpd.shutdown()
         except Exception:

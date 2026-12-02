@@ -5,38 +5,38 @@
     {
       "id": 0,
       "name": "DYN-MIC",
-      "gain": 40.0,
+      "gain": 45.5,
       "lowcut": 80.0,
       "hpfOn": false,
-      "comp": 0.0,
+      "comp": -8.5,
       "pan": 64,
       "mute": false,
       "solo": false,
       "phantom": false,
       "busSends": {
-        "main": 50,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 108,
-        "fx2": 64
+        "main": 111,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 0,
+        "fx2": 0
       },
       "peqFreq": [
-        100.0,
-        2000,
-        5000,
-        11290
+        90.0,
+        700.0,
+        2800.0,
+        10000.0
       ],
       "peqQ": [
         1.0,
-        0.8,
+        1.0,
         0.8,
         1.0
       ],
       "peqGain": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        1.2,
+        -1.8,
+        1.5,
+        2.0
       ],
       "peqType": [
         "lowshelf",
@@ -54,20 +54,20 @@
     {
       "id": 1,
       "name": "C-MIC",
-      "gain": 40.0,
+      "gain": -20.0,
       "lowcut": 80.0,
       "hpfOn": false,
       "comp": 0.0,
       "pan": 64,
       "mute": false,
       "solo": false,
-      "phantom": true,
+      "phantom": false,
       "busSends": {
-        "main": 100,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 64,
-        "fx2": 64
+        "main": 0,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 0,
+        "fx2": 0
       },
       "peqFreq": [
         100,
@@ -103,7 +103,7 @@
     {
       "id": 2,
       "name": "COMBO 3",
-      "gain": 0.0,
+      "gain": -20.0,
       "lowcut": 80.0,
       "hpfOn": false,
       "comp": 0.0,
@@ -112,11 +112,11 @@
       "solo": false,
       "phantom": false,
       "busSends": {
-        "main": 100,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 64,
-        "fx2": 64
+        "main": 0,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 0,
+        "fx2": 0
       },
       "peqFreq": [
         100,
@@ -152,7 +152,7 @@
     {
       "id": 3,
       "name": "COMBO 4",
-      "gain": 0.0,
+      "gain": -20.0,
       "lowcut": 80.0,
       "hpfOn": false,
       "comp": 0.0,
@@ -161,22 +161,22 @@
       "solo": false,
       "phantom": false,
       "busSends": {
-        "main": 100,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 64,
-        "fx2": 64
+        "main": 0,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 0,
+        "fx2": 0
       },
       "peqFreq": [
-        100,
-        1000,
-        2610,
-        11290
+        100.0,
+        1000.0,
+        2610.0,
+        11290.0
       ],
       "peqQ": [
         1.0,
-        0.8,
-        0.8,
+        1.0,
+        1.0,
         1.0
       ],
       "peqGain": [
@@ -201,7 +201,7 @@
     {
       "id": 4,
       "name": "LINE 5/6",
-      "gain": 0.0,
+      "gain": -20.0,
       "lowcut": 80.0,
       "hpfOn": false,
       "comp": 0.0,
@@ -210,11 +210,11 @@
       "solo": false,
       "phantom": false,
       "busSends": {
-        "main": 100,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 64,
-        "fx2": 64
+        "main": 1,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 1,
+        "fx2": 1
       },
       "peqFreq": [
         100,
@@ -259,22 +259,22 @@
       "solo": false,
       "phantom": false,
       "busSends": {
-        "main": 105,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 64,
-        "fx2": 64
+        "main": 111,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 0,
+        "fx2": 0
       },
       "peqFreq": [
-        100,
-        1000,
-        2610,
-        11290
+        100.0,
+        1000.0,
+        2610.0,
+        11290.0
       ],
       "peqQ": [
         1.0,
-        0.8,
-        0.8,
+        1.0,
+        1.0,
         1.0
       ],
       "peqGain": [
@@ -284,7 +284,7 @@
         0.0
       ],
       "peqType": [
-        "lowshelf",
+        "peak",
         "peak",
         "peak",
         "hishelf"
@@ -308,22 +308,22 @@
       "solo": false,
       "phantom": false,
       "busSends": {
-        "main": 97,
-        "mon1": 77,
-        "mon2": 77,
-        "fx1": 64,
-        "fx2": 64
+        "main": 111,
+        "mon1": 0,
+        "mon2": 0,
+        "fx1": 0,
+        "fx2": 0
       },
       "peqFreq": [
-        100,
-        1000,
-        2610,
-        11290
+        100.0,
+        1000.0,
+        2610.0,
+        11290.0
       ],
       "peqQ": [
         1.0,
-        0.8,
-        0.8,
+        1.0,
+        1.0,
         1.0
       ],
       "peqGain": [
@@ -348,31 +348,31 @@
   ],
   "masterBuses": {
     "main": {
-      "level": 101,
+      "level": 111,
       "limiterdB": 0.0,
-      "pandB": 0.0,
+      "pandB": -3.0531133177191805e-16,
       "delay": 0.0,
       "mute": false,
       "geqFreq": [
-        63.0,
-        125,
-        250,
-        500,
-        1000,
-        2000,
-        4000,
-        8000,
-        16000
+        70.97729452217668,
+        140.92003766381976,
+        245.7397623534524,
+        345.1917495864532,
+        1492.8544715284202,
+        652.2991482056254,
+        2162.814448651161,
+        5566.392470276491,
+        9827.50409797606
       ],
       "geqGain": [
+        -2.0,
+        1.0,
+        -2.5,
+        -1.5,
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        -2.0,
+        -1.5,
+        1.0,
         0.0
       ],
       "geqQ": [
@@ -388,7 +388,7 @@
       ]
     },
     "mon1": {
-      "level": 77,
+      "level": 0,
       "limiterdB": 0.0,
       "pandB": 0.0,
       "delay": 0.0,
@@ -428,7 +428,7 @@
       ]
     },
     "mon2": {
-      "level": 77,
+      "level": 0,
       "limiterdB": 0.0,
       "pandB": 0.0,
       "delay": 0.0,
@@ -468,18 +468,18 @@
       ]
     },
     "fx1": {
-      "level": 100,
+      "level": 127,
       "mute": false
     },
     "fx2": {
-      "level": 100,
-      "mute": false
+      "level": 0,
+      "mute": true
     }
   },
   "fxState": {
     "fx1": {
       "presetIdx": 6,
-      "param1": 50,
+      "param1": 9,
       "param2Idx": 1,
       "mute": false,
       "pan": 64

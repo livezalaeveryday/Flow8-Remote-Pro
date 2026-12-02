@@ -76,20 +76,45 @@
     .btn-gear:hover { color: #fff; background: rgba(255,255,255,0.1); }
 
     .ble-pill {
-      background: #0d2b52;
-      border: 1px solid #1d4ed8;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+      border: 1.5px solid #3b82f6;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #60a5fa;
+      gap: 6px;
+      color: #93c5fd;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.74rem;
       cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+      user-select: none;
     }
-    .ble-pill.connected { background: #1d4ed8; color: #fff; box-shadow: 0 0 10px rgba(59, 130, 246, 0.7); }
+    .ble-pill:hover {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.6);
+    }
+    .ble-pill.scanning {
+      background: #0c4a6e;
+      border-color: #38bdf8;
+      color: #e0f2fe;
+      animation: blePulse 1.1s infinite alternate;
+    }
+    .ble-pill.connected {
+      background: linear-gradient(180deg, #059669 0%, #065f46 100%);
+      border-color: #34d399;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.7);
+    }
+    @keyframes blePulse {
+      0% { box-shadow: 0 0 6px rgba(56, 189, 248, 0.4); transform: scale(0.99); }
+      100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.95); transform: scale(1.02); }
+    }
 
     .mode-toggle {
       display: flex;
@@ -1719,7 +1744,10 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
 
-      <div class="ble-pill connected" title="FLOW 8 BLE Connected (LIVEZALA)">ᛒ</div>
+      <button class="ble-pill" id="bleConnectBtn" onclick="openBleConnectModal()" title="คลิกเพื่อเชื่อมต่อ Bluetooth LE ซิงค์ก้าน Fader บนมิกเซอร์แบบเรียลไทม์ (PAIR APP)">
+        <span style="font-size: 0.95rem;">ᛒ</span>
+        <span id="bleConnectBtnText">CONNECT BLE</span>
+      </button>
 
       <div class="mode-toggle">
         <button class="mode-btn active" id="btnModeMixer" onclick="setMixerMode('mixer')">MIXER</button>
@@ -2330,6 +2358,62 @@
       <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 10px 12px; font-size: 0.74rem; color: #fcd34d; line-height: 1.45;">
         <strong>📜 FREE NON-COMMERCIAL EDITION (v1.0.0)</strong><br>
         Free for personal, educational, and non-commercial use only. Commercial sale, bundling, or paid distribution is strictly prohibited. © 2026 LIVEZALA (<a href="https://github.com/livezalaeveryday/Flow8-Remote-Pro" target="_blank" style="color: #38bdf8;">GitHub Repository</a>)
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: BLUETOOTH LE HARDWARE FADER SYNC (PAIR APP)
+       ========================================================================= -->
+  <div class="modal-overlay" id="bleConnectModal">
+    <div class="settings-modal-card" style="max-width: 620px; border: 2px solid #3b82f6;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #283342; padding-bottom: 12px; margin-bottom: 16px;">
+        <h3 style="color: #38bdf8; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 1.3rem;">ᛒ</span> เชื่อมต่อก้าน Fader บนมิกเซอร์แบบเรียลไทม์ (Bluetooth LE)
+        </h3>
+        <button class="studioeq-close" onclick="closeBleConnectModal()">✕</button>
+      </div>
+
+      <!-- LIVE STATUS BOX -->
+      <div id="bleModalStatusBox" style="background: #0b192c; border: 1.5px solid #0284c7; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 800;">สถานะสัญญาณ (BLE GATT STATUS):</span>
+          <span id="bleModalBadge" style="font-size: 0.7rem; background: #1e3a8a; color: #93c5fd; padding: 3px 10px; border-radius: 12px; font-weight: 900;">READY TO PAIR</span>
+        </div>
+        <div id="bleModalStatusText" style="font-size: 0.92rem; color: #ffffff; font-weight: 800; line-height: 1.4;">
+          พร้อมเชื่อมต่อ — กดปุ่ม PAIR APP บนมิกเซอร์ แล้วคลิกปุ่ม Connect ด้านล่าง
+        </div>
+        <div id="bleModalSubText" style="font-size: 0.74rem; color: #7dd3fc; font-family: var(--font-mono); margin-top: 6px;">
+          Target: FLOW 8 LE (E8:12:A3:7E:70:CE) • Service: 14839ad4-8d7e-415c-9a42-167340cf2339
+        </div>
+      </div>
+
+      <!-- 3-STEP GUIDE -->
+      <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid #334155; border-radius: 8px; padding: 14px 16px; margin-bottom: 18px;">
+        <div style="font-size: 0.82rem; color: #ffd700; font-weight: 800; margin-bottom: 8px;">
+          📌 วิธีจับคู่ครั้งแรกให้ติด 100% (ใช้เวลา 5 วินาที):
+        </div>
+        <ol style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.65; padding-left: 18px; margin: 0;">
+          <li><strong>ปิด Bluetooth บนโทรศัพท์มือถือชั่วคราว</strong> (เพราะถ้ามือถือยังเกาะมิกเซอร์อยู่ มิกเซอร์จะไม่ปล่อยสัญญาณให้คอมพิวเตอร์เห็น)</li>
+          <li>บนตัวเครื่องมิกเซอร์ FLOW 8: กดเข้าเมนู Bluetooth แล้วกด <strong><code>PAIR APP</code></strong> (หน้าจอมิกเซอร์จะขึ้นคำว่า <code>60S PAIRING APP</code>)</li>
+          <li>คลิกปุ่ม <strong><code>🔗 กดเชื่อมต่อ BLE ทันที (CONNECT NOW)</code></strong> สีฟ้าด้านล่างนี้ ทันทีที่เชื่อมต่อสำเร็จ เวลาเลื่อนก้าน Fader จริงบนเครื่อง หน้าจอจะขยับตามทันที!</li>
+        </ol>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button id="btnModalBleConnect" onclick="triggerBleConnect()" style="background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); border: 1.5px solid #38bdf8; color: #ffffff; padding: 12px 18px; border-radius: 8px; font-size: 0.95rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45);">
+          <span>🔗</span> <span id="btnModalBleConnectLabel">กดเชื่อมต่อ BLE ทันที (CONNECT BLE NOW)</span>
+        </button>
+
+        <div style="display: flex; gap: 10px;">
+          <button onclick="triggerUsbMidiDump()" style="flex: 1; background: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 9px 14px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+            🔄 ดึงค่าก้าน Fader ปัจจุบันผ่านสาย USB (MIDI-DUMP)
+          </button>
+          <button onclick="triggerBleDisconnect()" style="background: #3a1515; border: 1px solid #ef4444; color: #fca5a5; padding: 9px 14px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; cursor: pointer;">
+            ✕ ตัดสัญญาณ BLE
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -4816,6 +4900,109 @@
       if (modal) modal.classList.remove('active');
     }
 
+    function openBleConnectModal() {
+      const modal = document.getElementById('bleConnectModal');
+      if (modal) modal.classList.add('active');
+      syncServerHardwareStatus();
+    }
+
+    function closeBleConnectModal() {
+      const modal = document.getElementById('bleConnectModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    async function triggerBleConnect() {
+      showHudToast('ᛒ เริ่มสแกนหาสัญญาณ FLOW 8 LE... (กดปุ่ม PAIR APP บนมิกเซอร์ได้เลย)');
+      updateBleStatusUI({
+        bleConnected: false,
+        bleState: 'scanning',
+        bleStatusText: 'กำลังค้นหาสัญญาณ FLOW 8 LE... กรุณากดปุ่ม PAIR APP บนมิกเซอร์'
+      });
+      try {
+        const resp = await fetch('/api/ble/connect', { method: 'POST' });
+        if (resp.ok) {
+          const st = await resp.json();
+          updateBleStatusUI(st);
+        }
+      } catch (e) {}
+    }
+
+    async function triggerBleDisconnect() {
+      try {
+        await fetch('/api/ble/disconnect', { method: 'POST' });
+        showHudToast('ᛒ ตัดการเชื่อมต่อ Bluetooth LE แล้ว');
+        syncServerHardwareStatus();
+      } catch (e) {}
+    }
+
+    async function triggerUsbMidiDump() {
+      try {
+        const resp = await fetch('/api/midi/dump', { method: 'POST' });
+        if (resp.ok) {
+          const data = await resp.json();
+          showHudToast('🔄 ' + (data.message || 'ดึงค่า Fader จากสาย USB แล้ว'));
+          setTimeout(() => restoreLiveSessionFromServer(), 350);
+        }
+      } catch (e) {}
+    }
+
+    function updateBleStatusUI(st) {
+      const btn = document.getElementById('bleConnectBtn');
+      const btnTxt = document.getElementById('bleConnectBtnText');
+      const box = document.getElementById('bleModalStatusBox');
+      const badge = document.getElementById('bleModalBadge');
+      const txt = document.getElementById('bleModalStatusText');
+      const sub = document.getElementById('bleModalSubText');
+      const modalBtnLbl = document.getElementById('btnModalBleConnectLabel');
+
+      const state = st.bleState || (st.bleConnected ? 'connected' : 'disconnected');
+      const isConn = !!st.bleConnected;
+      const isScan = (state === 'scanning' || state === 'connecting' || state === 'handshaking');
+
+      if (btn) {
+        btn.classList.remove('connected', 'scanning');
+        if (isConn) btn.classList.add('connected');
+        else if (isScan) btn.classList.add('scanning');
+      }
+      if (btnTxt) {
+        if (isConn) btnTxt.textContent = 'BLE CONNECTED';
+        else if (isScan) btnTxt.textContent = 'PAIRING BLE...';
+        else btnTxt.textContent = 'CONNECT BLE';
+      }
+      if (badge) {
+        if (isConn) {
+          badge.textContent = '● LIVE CONNECTED';
+          badge.style.background = '#065f46';
+          badge.style.color = '#6ee7b7';
+        } else if (isScan) {
+          badge.textContent = '⏳ SCANNING / PAIRING...';
+          badge.style.background = '#0369a1';
+          badge.style.color = '#e0f2fe';
+        } else {
+          badge.textContent = 'READY TO PAIR';
+          badge.style.background = '#1e3a8a';
+          badge.style.color = '#93c5fd';
+        }
+      }
+      if (box) {
+        box.style.borderColor = isConn ? '#10b981' : (isScan ? '#38bdf8' : '#0284c7');
+        box.style.background = isConn ? '#06281e' : '#0b192c';
+      }
+      if (txt && st.bleStatusText) {
+        txt.textContent = st.bleStatusText;
+      }
+      if (sub) {
+        const addr = st.bleAddress || 'E8:12:A3:7E:70:CE';
+        const pkts = st.blePackets !== undefined ? ` • Packets: ${st.blePackets}` : '';
+        sub.textContent = `Target: ${st.bleName || 'FLOW 8 LE'} (${addr})${pkts}`;
+      }
+      if (modalBtnLbl) {
+        if (isConn) modalBtnLbl.textContent = 'เชื่อมต่อ BLE สำเร็จแล้ว (คลิกเพื่อสแกนซ้ำ)';
+        else if (isScan) modalBtnLbl.textContent = 'กำลังค้นหา FLOW 8 LE... (กดปุ่ม PAIR APP บนมิกเซอร์)';
+        else modalBtnLbl.textContent = 'กดเชื่อมต่อ BLE ทันที (CONNECT BLE NOW)';
+      }
+    }
+
     // =========================================================================
     // APPLICATION BOOTSTRAP & INITIALIZATION
     // =========================================================================
@@ -4840,6 +5027,7 @@
             }
             if (led) led.classList.add('active');
           }
+          updateBleStatusUI(st);
         }
       } catch (e) {}
     }
@@ -5029,14 +5217,26 @@
     // Apply remote action from another screen or hardware to this screen's UI
     function applyRemoteActionToUI(msg) {
       const action = msg.action;
-      if (action === 'setFader') {
+      if (action === 'bleStatus') {
+        updateBleStatusUI(msg);
+        if (msg.bleConnected) {
+          showHudToast('ᛒ เชื่อมต่อ FLOW 8 LE สำเร็จ! เลื่อนก้าน Fader บนมิกเซอร์ได้เลย');
+        }
+        return;
+      } else if (action === 'switchBus') {
+        if (msg.bus) {
+          switchActiveBus(msg.bus);
+          showHudToast(`🎛️ สลับเลเยอร์บนมิกเซอร์ → ${msg.bus.toUpperCase()}`);
+        }
+        return;
+      } else if (action === 'setFader') {
         const ch = msg.channel;
         const bus = msg.bus || 'main';
         const val = msg.value;
         if (appState.channels[ch]) {
           appState.channels[ch].busSends[bus] = val;
           if (currentBus === bus) {
-            updateChannelFaderUI(ch, val);
+            updateChannelFaderUI(ch, val, msg.db);
           }
         }
       } else if (action === 'setMasterFader') {
@@ -5045,7 +5245,7 @@
         const mBus = appState.masterBuses[bus] || appState.masterBuses.main;
         mBus.level = val;
         if (currentBus === bus) {
-          updateMasterFaderUI(val);
+          updateMasterFaderUI(val, msg.db);
         }
       } else if (action === 'setPan') {
         const ch = msg.channel;
@@ -5173,21 +5373,33 @@
     }
 
     // Direct helper to move a channel fader UI
-    function updateChannelFaderUI(chIdx, val) {
+    function updateChannelFaderUI(chIdx, val, exactDb) {
       const cap = document.getElementById(`fader-cap-${chIdx}`);
       if (cap) cap.style.bottom = `calc(${(val / 127) * 100}% - 24px)`;
       const num = document.getElementById(`num-ch-${chIdx}`);
-      if (num) num.value = rawToLevelDB(val);
+      if (num) {
+        if (exactDb !== undefined) {
+          num.value = (val <= 0 || exactDb <= -140) ? '-∞ dB' : ((exactDb >= 0 ? '+' : '') + exactDb.toFixed(2) + ' dB');
+        } else {
+          num.value = rawToLevelDB(val);
+        }
+      }
       const meter = document.getElementById(`meter-fill-${chIdx}`);
       if (meter) meter.style.height = `${Math.min(95, (val / 127) * 90)}%`;
     }
 
     // Direct helper to move the master fader UI
-    function updateMasterFaderUI(val) {
+    function updateMasterFaderUI(val, exactDb) {
       const cap = document.getElementById('fader-cap-master');
       if (cap) cap.style.bottom = `calc(${(val / 127) * 100}% - 24px)`;
       const num = document.getElementById('num-master-out');
-      if (num) num.value = rawToLevelDB(val);
+      if (num) {
+        if (exactDb !== undefined) {
+          num.value = (val <= 0 || exactDb <= -140) ? '-∞ dB' : ((exactDb >= 0 ? '+' : '') + exactDb.toFixed(2) + ' dB');
+        } else {
+          num.value = rawToLevelDB(val);
+        }
+      }
       const meter = document.getElementById('meter-fill-master');
       if (meter) meter.style.height = `${Math.min(95, (val / 127) * 90)}%`;
     }
